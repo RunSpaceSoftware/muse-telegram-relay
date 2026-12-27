@@ -1,0 +1,22 @@
+# Runtime state: never commit
+queue.jsonl
+claimed-*.jsonl
+processing-*.jsonl
+handled.jsonl
+handled.lock
+listener.lock
+state.json
+heartbeat.json
+*.tmp
+__pycache__/
+*.pyc
+# Media / inbox
+telegram_inbox/
+*.ogg
+*.mp4
+*.jpg
+*.png
+# Secrets
+.env
+*token*
+*secret*

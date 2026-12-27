@@ -1,0 +1,7 @@
+{
+  "owner_chat_id": "<OWNER_CHAT_ID>",
+  "owner_username": "<OWNER_USERNAME>",
+  "bot_username": "<BOT_USERNAME>",
+  "next_update_offset": 0,
+  "last_processed_update_id": null
+}

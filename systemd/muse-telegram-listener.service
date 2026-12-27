@@ -1,0 +1,45 @@
+[Unit]
+Description=Muse Telegram owner-relay listener (always-running layer)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=10
+
+[Service]
+Type=simple
+Environment=HOME=<HOME>
+Environment=OWNER_CHAT_ID=<OWNER_CHAT_ID>
+Environment=TELEGRAM_RELAY_BASE=<HOME>/workspace/goals/telegram-bot-relay/hidden_files
+Environment=TELEGRAM_STATE=<HOME>/workspace/custom-connectors/custom.telegram/state.json
+Environment=TELEGRAM_HELPER_DIR=<HOME>/workspace/custom-connectors/custom.telegram/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=JARVIS_AUTHD_SOCK=/run/hatch/auth/authd.sock
+Environment=HTTP_PROXY=http://hatch-egress-proxy:3128
+Environment=HTTPS_PROXY=http://hatch-egress-proxy:3128
+Environment=http_proxy=http://hatch-egress-proxy:3128
+Environment=https_proxy=http://hatch-egress-proxy:3128
+Environment=NO_PROXY=localhost,127.0.0.1,::1
+Environment=no_proxy=localhost,127.0.0.1,::1
+Environment=SSL_CERT_FILE=/run/hatch/egress-tls/ca-bundle.pem
+Environment=REQUESTS_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem
+WorkingDirectory=<HOME>/workspace/goals/telegram-bot-relay/hidden_files
+ExecStart=/usr/bin/python3 <HOME>/workspace/goals/telegram-bot-relay/hidden_files/systemd/telegram_listener_daemon.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillMode=control-group
+MemoryMax=256M
+CPUQuota=25%
+TasksMax=32
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
