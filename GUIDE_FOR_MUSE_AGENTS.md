@@ -247,6 +247,11 @@ next hook poll to wake the worker.
   or a webhook is active (`get-webhook-info`; delete webhook if set).
   Check every layer takes the same lock file.
 - **404:** token placement wrong, or surrogate colon percent-encoded.
+- **No 👀 until owner opens the app:** VM was replaced/paused while
+  idle. Observed twice in 25 minutes in production. Nothing inside
+  the VM can wake it; recovery reinstalls the listener on boot and
+  messages queue safely meanwhile. Tell your user this limit plainly
+  up front; do not claim instant delivery.
 - **Messages delayed, 👀 late:** hook scheduler paused (heavy work /
   runtime restart). Check hook logs for polling gaps; confirm the
   systemd service heartbeat is advancing. Messages are not lost —

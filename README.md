@@ -122,6 +122,17 @@ plainly when one is unavoidable.
 - A full VM restart stops everything until boot; systemd restarts the
   listener, the recovery hook reinstalls it after replacement, and
   messages stay safe on Telegram meanwhile.
+- **VM replacement while idle is the hard limit (observed in
+  production):** the VM was replaced twice in 25 minutes while the
+  owner was away. No layer ran — no polling, no queue, no 👀
+  receipt — until the owner opened the Muse app, which booted the VM;
+  recovery then reinstalled the listener and the queued message was
+  handled. Nothing inside the VM (hooks, systemd, Spaces) can wake
+  the VM or the agent; only the Muse runtime can (scheduled work,
+  native channels, the owner opening the app). Do not oversell this
+  relay as instant: it is instant *while the VM lives*, delayed
+  (never lost) while it does not. If instant wake matters more than
+  Telegram specifically, use a native Muse channel instead.
 - This is a custom Bot API relay, not a native Muse messaging channel.
   Replies are fast (seconds normally), not literally instant.
 - Voice transcription quality depends on the local whisper model size.
